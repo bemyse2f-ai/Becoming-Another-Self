@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>武侠手势交互原型</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>江湖手势试炼</h1>
+        <p>使用摄像头做出手势，触发武学招式：<strong>拳</strong>、<strong>掌</strong>、<strong>双指</strong></p>
+      </header>
+
+      <section class="stage">
+        <video id="inputVideo" playsinline></video>
+        <canvas id="handCanvas"></canvas>
+        <canvas id="fxCanvas"></canvas>
+      </section>
+
+      <section class="hud">
+        <div class="status-row">
+          <span>当前招式：</span>
+          <strong id="skillName">待机</strong>
+        </div>
+        <div class="status-row">
+          <span>置信状态：</span>
+          <span id="gestureDebug">等待手势...</span>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h2>手势说明</h2>
+        <ul>
+          <li>✊ 拳：触发「降龙掌劲」冲击波</li>
+          <li>🖐️ 掌：触发「太极护体」环形护盾</li>
+          <li>✌️ 双指：触发「御剑诀」飞剑轨迹</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
